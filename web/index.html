@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Лист • Прогноз качества</title><link rel="stylesheet" href="/style.css">
+<header><div class="wrap top"><div class="brand"><svg width="37" height="37" viewBox="0 0 40 40" fill="none" stroke="#9de1c4" stroke-width="2.3"><path d="M3 13L20 4l17 9-17 9zM3 20l17 9 17-9M3 27l17 9 17-9"/></svg>Лист</div>
+<nav><a href="#control">Мониторинг</a><a href="#history">Журнал</a><a href="#model">Модель</a><a href="#options">Настройки</a></nav>
+<span id="live">Подключение…</span></div></header>
+<main class="wrap"><div class="between"><div><small>ЛИНИЯ 01 &nbsp; / &nbsp; ГСП-А &nbsp; / &nbsp; 12,5 ММ</small><h1 id="heading">Прогноз качества</h1></div>
+<div id="tools" class="row"><button id="auto">▷ Автоподача</button><button id="step" class="main">+ Следующий лист</button></div></div>
+<div role="status" id="notice" hidden></div>
+<section id="control">
+<div class="between meta"><div id="sheet"></div><span id="flag"></span></div>
+<div id="cards" class="trio"></div>
+<div class="split"><article><div class="between"><h2>Динамика прогноза</h2><select aria-label="Показатель графика" id="metric"><option>Толщина</option><option>Продольная нагрузка</option><option>Поперечная нагрузка</option></select></div>
+<div id="plot"></div><div class="legend"><b></b>Прогноз <i></i>Лаборатория <em></em>Граница контроля</div></article>
+<article><h2>Режим линии</h2><div id="inputs"></div><button id="manual" class="full">Ввести параметры</button></article></div></section>
+<section id="history" hidden><article><div class="between"><h2 id="stats"></h2><a class="button" href="/api/journal.csv">↓ Скачать CSV</a></div><div class="row"><input id="search" placeholder="Номер листа" type="search" aria-label="Номер листа"><select id="filter" aria-label="Отбор записей"><option>Все листы</option><option>Нужна проверка</option><option>Без пробы</option><option>С пробой</option></select></div>
+<div class="scroll"><table><thead><tr><th>Лист</th><th>Время, МСК</th><th>Версия</th><th>Толщина, мм</th><th>Вдоль, Н</th><th>Поперёк, Н</th><th>Прогноз</th><th>Проба</th></tr></thead><tbody id="rows"></tbody></table></div><p>Показаны последние 100 записей или меньше. В CSV доступен весь журнал. Нажмите номер для просмотра режима.</p></article></section>
+<section id="model" hidden><div class="split"><article><h2 id="version"></h2><p id="samples"></p><div id="scores"></div><p>MAE — средняя абсолютная ошибка, RMSE — корень из средней квадратической ошибки. У 95 % прогнозов абсолютная ошибка не превышает P95.</p></article>
+<article><h2>Обновление модели</h2><p id="training"></p><p>В расчёт войдут листы с лабораторной пробой. Новая версия сохраняется только при отсутствии роста проверочной ошибки.</p><button id="train" class="main full">Обучить и сравнить</button></article></div>
+<article><h2>Предупреждения на тестовой выборке</h2><div id="errors" class="scroll"></div></article></section>
+<section id="options" hidden><div class="split"><article><h2>Контрольные границы</h2><form id="config"><p>Запас сужает допустимый диапазон прогноза и повышает чувствительность предупреждений. На ранее рассчитанные листы изменение не влияет.</p><div id="margins"></div><label>Интервал автоподачи, с <input type="number" id="seconds" min="1" max="60" required></label><br><button class="main">Применить настройки</button></form></article><article><h2>Область применения</h2><p>Гипсовая плита типа А, 12,5 мм. Ориентиры по ГОСТ 32614-2012 для толщины и средних нагрузок при изгибе.</p><p>Единичные измерения и разброс толщины проверяет лаборатория. Сигнал помогает выбрать образцы и не подтверждает соответствие партии.</p><p>Настройки подачи действуют до перезапуска программы.</p></article></div></section>
+<footer>Учебный стенд &nbsp;·&nbsp; Синтетические данные <span>Прогноз не заменяет лабораторный контроль</span></footer></main>
+<dialog id="modal"><form id="editor"><div class="between"><h2 id="title"></h2><button id="cancel" type="button" aria-label="Закрыть">×</button></div><div id="fields"></div><p id="feedback" role="alert"></p><button id="submit" class="main full">Сохранить</button></form></dialog>
+<script src="/app.js"></script></html>

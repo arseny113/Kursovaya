@@ -1,0 +1,5 @@
+.runtime/
+*.exe
+*.log
+.env
+*.zip
